@@ -1,0 +1,44 @@
+export function safeNumber(value) {
+  if (value === null || value === undefined) return null;
+  const n = Number(value);
+  if (!Number.isFinite(n)) return null;
+  return n;
+}
+
+export function formatInt(value) {
+  const n = safeNumber(value);
+  if (n === null) return "—";
+  try {
+    return Math.round(n).toLocaleString();
+  } catch {
+    return String(Math.round(n));
+  }
+}
+
+export function formatAvgInt(postCount, value) {
+  const count = Number(postCount || 0);
+  const n = safeNumber(value);
+  if (count <= 0 || n === null) return "—";
+  return formatInt(n);
+}
+
+export function formatRatePercent(postCount, rateRatio) {
+  const count = Number(postCount || 0);
+  const n = safeNumber(rateRatio);
+  if (count <= 0 || n === null) return "—";
+
+  const pct = n * 100;
+  if (!Number.isFinite(pct)) return "—";
+  return `${pct.toFixed(2)}%`;
+}
+
+export function formatFfRatioPercent(followersCount, followsCount) {
+  const followers = safeNumber(followersCount);
+  const follows = safeNumber(followsCount);
+  if (followers === null || follows === null) return "—";
+  if (followers <= 0) return "—";
+
+  const pct = (follows / followers) * 100;
+  if (!Number.isFinite(pct)) return "—";
+  return `${pct.toFixed(2)}%`;
+}
